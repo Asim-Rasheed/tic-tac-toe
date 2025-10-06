@@ -1,0 +1,72 @@
+
+#game-container{
+  padding: 2rem;
+  background: black;
+  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  width: 40%;
+  margin: 0 auto;
+  margin-top: -2.5rem;
+
+}
+#players{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  padding-left: 0;
+  padding-right: 0;
+  gap: 4rem;
+}
+.active {
+  border: 2px solid yellow;
+}
+
+
+.player-name{
+  margin-right: 2rem;
+}
+.input{
+  width: 70px;
+  color: white;
+  background: grey;
+  margin-right: 1rem;
+  border-color: greenyellow;
+}
+button{
+  color: yellow;
+  background: black;
+  margin-left: 1rem;
+  cursor: pointer;
+}
+
+#game-board {
+  display: grid;
+  grid-template-columns: repeat(3, 80px);
+  
+}
+
+.game-cell {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 48px;
+  font-weight: bold;
+  cursor: pointer;
+  background-color: yellow;
+  border: 2px solid #333;
+color: black;
+  
+}
+ol{
+  list-style: none;
+  padding-left: 0;
+  padding-right: 0;
+}
