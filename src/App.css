@@ -48,7 +48,6 @@ button{
 #game-board {
   display: grid;
   grid-template-columns: repeat(3, 80px);
-  
 }
 
 .game-cell {
@@ -63,10 +62,47 @@ button{
   background-color: yellow;
   border: 2px solid #333;
 color: black;
+margin: 0 auto;
   
 }
 ol{
   list-style: none;
   padding-left: 0;
   padding-right: 0;
+}
+#gameover {
+  position: absolute;            /* Stay on top of everything */  
+  background-color: rgba(206, 226, 20, 0.815);  
+  display: flex;
+  align-items: center;       
+  justify-content: center; 
+  padding: 6rem;   
+  flex-direction: column;
+  color: black;
+  font-family: sans-serif;
+}
+#log{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: black;
+  font-weight: bolder;
+}
+#gameover p{
+  font-weight: bolder;
+  font-size: 20px;
+}
+#gameover button{
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  background: black;
+  border-radius: 1rem;
+  color: white;
+  width: 80px;
+  height: 25px;
+  margin: 0 auto;
+  cursor: pointer;
+  font-weight: bold;
 }
