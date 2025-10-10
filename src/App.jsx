@@ -15,7 +15,7 @@ function App(){
 currentPlayer='O';
       }
   const initialGameboard = [
-  [null, null, null,],
+  [null, null, null],
   [null, null, null],
   [null, null, null]
 ];
@@ -52,7 +52,7 @@ function Rematch(){
   return(
   <main>
     <div id="game-container" >
-    <ol id="players" className="highlight-player">
+    <ol id="players">
      <Player name='Player 1' symbol='X' isActive={currentPlayer==='X'}/>
      <Player name='Player 2' symbol='O' isActive={currentPlayer==='O'}/>
     </ol>
