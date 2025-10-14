@@ -9,6 +9,7 @@ import GameOver from "./Components/GameOver";
 function App(){
   let winner;
   //const[ActivePlayer, SetActivePlayer]=useState('X')
+  const[Winner,setWinner]=useState({X:'Player 1',O:'Player 2'})
   const[gameTurns,setGameTurns]=useState([])
    let currentPlayer='X';
       if(gameTurns.length>0 && gameTurns[0].player==='X'){
@@ -33,7 +34,7 @@ currentPlayer='O';
        if(firstsquare && firstsquare===secondsquare
           && firstsquare===thirdsquare
         ){
-          winner=firstsquare;
+          winner=Winner[firstsquare];
         }}
       const hasDraw=gameTurns.length===9 && !winner;
   function handleSelectSquare(rowIndex,colIndex){
@@ -48,13 +49,17 @@ currentPlayer='O';
 function Rematch(){
   setGameTurns([]);
 }
-  
+  function handleWinnername(symbol,newname){
+    setWinner(prevWinner=>{
+      return{...prevWinner, [symbol]:newname}
+    })
+  }
   return(
   <main>
     <div id="game-container" >
     <ol id="players">
-     <Player name='Player 1' symbol='X' isActive={currentPlayer==='X'}/>
-     <Player name='Player 2' symbol='O' isActive={currentPlayer==='O'}/>
+     <Player name='Player 1' symbol='X' isActive={currentPlayer==='X'} onChangeName={handleWinnername}/>
+     <Player name='Player 2' symbol='O' isActive={currentPlayer==='O'} onChangeName={handleWinnername}/>
     </ol>
    {(winner || hasDraw) && <GameOver winner={winner} rematch={Rematch}/>}
     <GameBoard onSelectSquare={handleSelectSquare} board={gameBoard}/>

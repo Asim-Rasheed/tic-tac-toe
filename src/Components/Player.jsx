@@ -1,10 +1,12 @@
 import { useState } from "react"
 
-export default function Player({name,symbol,isActive}){
+export default function Player({name,symbol,isActive,onChangeName}){
   const[isEditing, SetisEditing]=useState(false);
   const[currentName,setName]=useState(name);
   function handleEdit() {
     SetisEditing(!isEditing)
+    if(isEditing)
+    onChangeName(symbol,currentName)
   }
   function handleChange(event){
     setName(event.target.value)
